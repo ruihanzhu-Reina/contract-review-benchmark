@@ -51,6 +51,6 @@ python run.py --data ../contract-review-data/v1 --contract H1 --live
 
 ## 保存全部合同的三组实验产出
 
-三个实验分支分别运行 `python run.py --data <数据目录> --live --save-reports`。每处理完一份合同，就在该组本次运行目录写入 `<合同编号>-report.json`。请求、原始响应、融合异常和运行日志也保存在本地。省略 `--contract` 会处理数据清单中的全部 DOCX。15 份合同分别运行三个分支，最终有 45 份报告。
+三个实验分支分别运行 `python run.py --data <数据目录> --live --save-reports`。每处理完一份合同，就在该组本次运行目录写入 `<合同编号>-report.json`。请求、原始响应、融合异常和运行日志也保存在本地。省略 `--contract` 会处理数据清单中的全部 DOCX。本轮清单有 H1 至 H5 共 5 份合同。每个分支各保存 5 份报告，三个分支合计 15 份。
 
 需要集中存放时，在任一实验分支运行 `python -m scripts.archive_reports --data <数据目录> --runs <运行记录总目录> --output <新归档目录>`。程序按实验分组原样复制报告，并保存文件索引。
