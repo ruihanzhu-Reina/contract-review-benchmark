@@ -1,5 +1,6 @@
 """Run the baseline-v2 experiment."""
-from common.runner import run
+from src.cli import run
+from src.methods.hybrid_review import FUSE, NAME, plan
 
 if __name__ == "__main__":
-    run("baseline-v2", ('checklist', 'full'))
+    run(NAME, plan, FUSE)
