@@ -1,5 +1,6 @@
 """Run the optimized-v3 experiment."""
-from common.runner import run
+from src.cli import run
+from src.methods.multipass_review import FUSE, NAME, plan
 
 if __name__ == "__main__":
-    run("optimized-v3", ('checklist', 'full', 'local'))
+    run(NAME, plan, FUSE)

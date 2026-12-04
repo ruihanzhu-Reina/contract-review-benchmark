@@ -1,0 +1,1 @@
+{"temperature": 0.0, "thinking": {"type": "disabled"}, "max_tokens": 8192, "response_format": {"type": "json_object"}}

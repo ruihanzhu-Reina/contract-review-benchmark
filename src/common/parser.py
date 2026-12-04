@@ -1,9 +1,6 @@
-"""Load a versioned external data directory. No third-party dependencies."""
-import csv
-import hashlib
+"""Read DOCX paragraphs and form clause-aligned windows."""
 import re
 import xml.etree.ElementTree as ET
-from pathlib import Path
 from zipfile import ZipFile
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -11,49 +8,6 @@ NUMBER = r"[〇零一二三四五六七八九十百千万两0-9]+"
 CHAPTER = re.compile(rf"^第{NUMBER}[章节]")
 ARTICLE = re.compile(rf"^第{NUMBER}条|^[一二三四五六七八九十百]+[、．]")
 REFERENCE = re.compile(rf"第{NUMBER}条")
-
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def read_csv(path):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        return list(csv.DictReader(stream, strict=True))
-
-
-def load_files(root):
-    root = Path(root).resolve()
-    entries = read_csv(root / "manifest.csv")
-    files = {}
-    versions = set()
-    for entry in entries:
-        item = entry["item_id"]
-        path = (root / entry["file_path"]).resolve()
-        if not path.is_relative_to(root) or item in files:
-            raise ValueError(f"Invalid manifest entry: {item}")
-        if digest(path.read_bytes()) != entry["sha256"]:
-            raise ValueError(f"Hash mismatch: {item}")
-        files[item] = path
-        versions.add(entry["data_version"])
-    if len(versions) != 1 or not {"partnership", "normal"} <= files.keys():
-        raise ValueError("Expected one dataset version and both rule lists")
-    return files, versions.pop()
-
-
-def load_rules(files):
-    rules = []
-    for source in ("partnership", "normal"):
-        seen = set()
-        for row in read_csv(files[source]):
-            rid = f"{source}-{int(row['序号']):03d}"
-            if rid in seen or not row["风险点的名称"].strip() or None in row:
-                raise ValueError(f"Invalid rule: {rid}")
-            seen.add(rid)
-            rules.append({"rule_id": rid, "source": source, "fields": row})
-        if not seen:
-            raise ValueError(f"Empty risk list: {source}")
-    return rules
 
 
 def paragraphs(path):
