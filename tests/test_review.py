@@ -1,8 +1,19 @@
 import unittest
+from pathlib import Path
 
-from common.dataset import slices
-from common.review import consolidate, findings, plan
-from common.runner import review_contract
+from src.cli import load_prompts
+from src.common.fusion import consolidate
+from src.common.parser import slices
+from src.workflow import checklist_tasks, findings, review_contract
+
+PROMPTS = load_prompts(Path(__file__).resolve().parents[1])
+
+
+def all_tasks(rows, rules):
+    yield from checklist_tasks(rows, rules)
+    yield "full", {"paragraphs": rows}
+    for part in slices(rows):
+        yield "local", part
 
 
 class ReviewTests(unittest.TestCase):
@@ -16,7 +27,7 @@ class ReviewTests(unittest.TestCase):
                          evidence=[{"paragraph_id":1,"quote":"样例条款 1"}])
 
     def test_batch_and_autonomous_isolation(self):
-        tasks = list(plan(("checklist","full","local"), self.rows, self.rules))
+        tasks = list(all_tasks(self.rows, self.rules))
         self.assertEqual([len(p["rules"]) for s,p in tasks if s=="checklist"], [10,1])
         self.assertTrue(all("rules" not in p for s,p in tasks if s!="checklist"))
 
@@ -39,14 +50,13 @@ class ReviewTests(unittest.TestCase):
                          [[2,3,4],[5,6]])
 
     def test_full_workflow(self):
-        paths = ("checklist","full","local")
         def fake(system, payload, name):
             if name.endswith("fusion"):
                 return {"merges":[["C1","C12"]],"conflicts":[]}
             if "rules" in payload:
                 return {"findings":[{**self.item,"rule_id":r["rule_id"]} for r in payload["rules"]]}
             return {"findings":[self.item]}
-        report = review_contract("T", plan(paths,self.rows,self.rules), fake, True)
+        report = review_contract("T", all_tasks(self.rows,self.rules), fake, True, PROMPTS)
         self.assertEqual(len(report["assessments"]), 13)
         self.assertEqual(len(report["findings"]),12)
         self.assertEqual(report["findings"][0]["source"],["checklist","full"])
