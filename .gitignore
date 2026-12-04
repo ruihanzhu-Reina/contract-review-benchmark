@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.docx
+.env
+.env.*
+runs/
+prepared/
+data/contracts/*
+!data/contracts/.gitkeep
+data/risk_lists/
+data/annotations/
