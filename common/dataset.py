@@ -90,9 +90,20 @@ def paragraphs(path):
     if not rows:
         raise ValueError(f"Empty contract: {path.name}")
     section = ""
+    in_contents = False
+    contents_labels = set()
     for row in rows:
         text = row["text"].strip()
-        if CHAPTER.match(text):
+        heading = CHAPTER.match(text)
+        if "".join(text.split()) == "目录":
+            in_contents = True
+            contents_labels.clear()
+        elif in_contents and heading and heading.group() not in contents_labels:
+            contents_labels.add(heading.group())
+        else:
+            in_contents = False
+        row["contents"] = in_contents
+        if heading and not in_contents:
             section = text
         row["section"] = section
         match = ARTICLE.match(text)
@@ -101,23 +112,25 @@ def paragraphs(path):
     return rows
 
 
-def slices(rows, soft_limit=1500):
+def slices(rows, soft_limit=1500, max_clauses=3):
     """Pack complete clauses, preserving order and neighboring paragraph IDs."""
+    rows = [r for r in rows if not r.get("contents")]
     blocks = []
     for i, row in enumerate(rows):
         if i == 0 or row["clause_start"]:
             blocks.append([])
         blocks[-1].append(row)
     groups = []
-    size = 0
+    size = count = 0
     for block in blocks:
         width = sum(len(row["text"]) for row in block)
-        if not groups or (size + width > soft_limit or
-                          block[0]["section"] != groups[-1][-1]["section"]):
+        new_chapter = groups and groups[-1][-1]["section"] and block[0]["section"] != groups[-1][-1]["section"]
+        if not groups or size + width > soft_limit or count >= max_clauses or new_chapter:
             groups.append([])
-            size = 0
+            size = count = 0
         groups[-1].extend(block)
         size += width
+        count += int(bool(ARTICLE.match(block[0]["text"].strip())))
     offset = 0
     for group in groups:
         end = offset + len(group)

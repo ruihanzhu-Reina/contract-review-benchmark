@@ -31,6 +31,13 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             findings("checklist", {"paragraphs":self.rows,"rules":self.rules}, {"findings":[]})
 
+    def test_short_contract_splits_and_skips_contents(self):
+        rows = [dict(paragraph_id=i, section="", clause_start=True, contents=(i == 1),
+                     text=f"第{i}条 样例") for i in range(1, 7)]
+        parts = list(slices(rows))
+        self.assertEqual([[r["paragraph_id"] for r in p["paragraphs"]] for p in parts],
+                         [[2,3,4],[5,6]])
+
     def test_full_workflow(self):
         paths = ("checklist","full","local")
         def fake(system, payload, name):
