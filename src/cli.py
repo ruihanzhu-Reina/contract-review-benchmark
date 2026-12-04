@@ -11,6 +11,7 @@ from .common.llm_client import complete
 from .common.logger import encode, save
 from .common.parser import paragraphs
 from .common.rule_loader import load_rules
+from .judge_run import capture_contract
 from .manifest import digest, load_files
 from .workflow import review_contract
 
@@ -28,6 +29,7 @@ def run(method, plan, fuse):
     parser.add_argument("--live", action="store_true", help="Send data to DeepSeek")
     parser.add_argument("--model", default=os.environ.get("DEEPSEEK_MODEL"))
     parser.add_argument("--temperature", type=float, default=defaults['temperature'])
+    parser.add_argument("--for-judge", action="store_true", help="Archive model errors for qualitative evaluation")
     args = parser.parse_args()
     root = args.data.resolve()
     files, version = load_files(root)
@@ -56,7 +58,7 @@ def run(method, plan, fuse):
     config = {**defaults, "model": args.model, "temperature": args.temperature}
     commit = subprocess.check_output(["git","-C", str(root_dir),
                                       "rev-parse","HEAD"], text=True).strip()
-    meta = {"method":method, "code_commit":commit, "data_version":version, "contracts":selected,
+    meta = {"evaluation_capture": args.for_judge, "method":method, "code_commit":commit, "data_version":version, "contracts":selected,
             "manifest_sha256":digest((root/"manifest.csv").read_bytes()),
             "prompt_sha256":digest(encode([prompts["base"], {s: prompts[s] for s in ("checklist","full","local")}, prompts["fusion"]])), "config":config}
     save(folder/"run.json", {**meta, "state":"running"})
@@ -65,7 +67,8 @@ def run(method, plan, fuse):
         for item, steps in tasks.items():
             def ask(system, payload, name):
                 return complete(system, payload, config, key, folder, name)
-            report = review_contract(item, steps, ask, fuse, prompts)
+            reviewer = capture_contract if args.for_judge else review_contract
+            report = reviewer(item, steps, ask, fuse, prompts)
             save(folder / f"{item}-report.json", report)
     except Exception as err:
         save(folder/"run.json", {**meta, "state":"failed", "error":str(err)})
