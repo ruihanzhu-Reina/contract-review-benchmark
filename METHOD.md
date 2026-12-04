@@ -48,3 +48,9 @@ python run.py --data ../contract-review-data/v1 --contract H1 --live
 从项目根目录执行 `python -m scripts.evaluate --data <数据目录> --run <完整运行目录> --gold <gold.json> --alignment <alignment.json>`。Gold 为按合同组织的数组，每条含 contract_id、risks；每项风险含 gold_id 和 evidence。证据使用 paragraph_id、quote。当同一引文在段内重复时，在评测输入中指定从零起的 Unicode 字符偏移 start。匹配文件同样是数组，每条含 contract_id、pairs，pairs 中每项依次为预测 finding_id 和经人工确认的 gold_id。未匹配风险保留为漏报或误报。人工核准的匹配可表达重复预测和过度合并。
 
 评分仅对 risk_detected 做一对一最大匹配；另外报告 Gold 覆盖率、字符级证据 F1/Jaccard、多段证据召回、重复、过度合并和冲突比例。重复率的分母是 Gold 风险数，过度合并率的分母是预测风险数。分母为零时输出 null；宏平均按指标忽略未定义值。评测复用保存的报告和本地原文，无需模型密钥。
+
+## 保存三组十五份原始报告
+
+三个实验分支分别运行 `python run.py --data <数据目录> --live --for-judge`，每份合同生成一个 JSON。只运行一份可追加 `--contract H1`。此存档模式保留引文核验问题和格式异常的模型答案。若融合建议无法执行，保留独立候选，并将模型建议及失败原因写进报告。请求与原始响应在各自运行目录留存。
+
+在任一实验分支运行 `python -m scripts.archive_reports --data <数据目录> --runs <运行记录总目录> --output <新归档目录>`。程序按数据清单和完成状态收集 H1 至 H5 在三个分支的报告，逐字节复制 JSON，并在 manifest.json 记录文件哈希、运行编号和代码提交。缺少任一份或同组存在多个完成版本时会指出对应组合。可将选定的运行按原目录层级置于单独的运行记录总目录后再次归档。归档文件夹及原始运行目录请放在本地数据目录旁。
