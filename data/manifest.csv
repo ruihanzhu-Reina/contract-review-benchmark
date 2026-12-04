@@ -1,1 +1,1 @@
-contract_id,file_path,data_version
+item_id,kind,file_path,original_name,bytes,sha256,data_version
