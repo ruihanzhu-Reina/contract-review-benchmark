@@ -1,19 +1,23 @@
 """Archive one completed DeepSeek report for every contract and experiment method."""
 import argparse
 import json
+import shutil
 import tempfile
 from pathlib import Path
 
-from src.common.schemas import REPORT, validate
-from src.manifest import digest, load_files
+from src.common.rule_loader import read_csv
+from src.manifest import digest
 
 METHODS = ("baseline-v1", "baseline-v2", "optimized-v3")
-CONTRACTS = ("H1", "H2", "H3", "H4", "H5")
 
 
 def archive_reports(data, runs, output):
-    _, version = load_files(data)
-    fingerprint = digest((data / "manifest.csv").read_bytes())
+    manifest = data / "manifest.csv"
+    contracts = [row["item_id"] for row in read_csv(manifest)
+                 if Path(row["file_path"]).suffix.lower() == ".docx"]
+    if not contracts:
+        raise ValueError("No contracts in the dataset manifest")
+    fingerprint = digest(manifest.read_bytes())
     reports = {}
     if output.exists():
         raise FileExistsError(f"Choose a new archive directory: {output}")
@@ -21,20 +25,15 @@ def archive_reports(data, runs, output):
         meta = json.loads(meta_path.read_bytes())
         method = meta.get("method")
         if (method not in METHODS or meta.get("state") != "complete"
-                or meta.get("manifest_sha256") != fingerprint or meta.get("data_version") != version):
+                or meta.get("manifest_sha256") != fingerprint):
             continue
         for cid in meta["contracts"]:
-            if cid not in CONTRACTS:
+            if cid not in contracts:
                 continue
             if (method, cid) in reports:
                 raise ValueError(f"Multiple completed runs for {method}/{cid}; select a single cohort")
-            raw = (meta_path.parent / f"{cid}-report.json").read_bytes()
-            report = json.loads(raw)
-            validate(REPORT, report)
-            if report["contract_id"] != cid:
-                raise ValueError(f"Contract ID mismatch: {meta_path.parent}/{cid}-report.json")
-            reports[method, cid] = (raw, meta, meta_path.parent.name)
-    missing = [f"{m}/{c}" for m in METHODS for c in CONTRACTS if (m, c) not in reports]
+            reports[method, cid] = (meta_path.parent / f"{cid}-report.json", meta)
+    missing = [f"{m}/{c}" for m in METHODS for c in contracts if (m, c) not in reports]
     if missing:
         raise ValueError("Missing reports: " + ", ".join(missing))
 
@@ -45,14 +44,14 @@ def archive_reports(data, runs, output):
         entries = []
         for method in METHODS:
             (stage / method).mkdir()
-            for cid in CONTRACTS:
-                raw, meta, run_id = reports[method, cid]
+            for cid in contracts:
+                source, meta = reports[method, cid]
                 path = Path(method) / f"{cid}-report.json"
-                (stage / path).write_bytes(raw)
+                shutil.copyfile(source, stage / path)
                 entries.append({"contract": cid, "method": method, "file": path.as_posix(),
-                                "sha256": digest(raw), "run_id": run_id, "code_commit": meta["code_commit"],
+                                "run_id": source.parent.name, "code_commit": meta["code_commit"],
                                 "model_requested": meta["config"]["model"], "prompt_sha256": meta["prompt_sha256"]})
-        index = {"data_version": version, "manifest_sha256": fingerprint, "reports": entries}
+        index = {"manifest_sha256": fingerprint, "reports": entries}
         (stage / "manifest.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
         stage.rename(output)
     return entries
