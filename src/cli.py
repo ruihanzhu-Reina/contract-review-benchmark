@@ -29,7 +29,8 @@ def run(method, plan, fuse):
     parser.add_argument("--live", action="store_true", help="Send data to DeepSeek")
     parser.add_argument("--model", default=os.environ.get("DEEPSEEK_MODEL"))
     parser.add_argument("--temperature", type=float, default=defaults['temperature'])
-    parser.add_argument("--for-judge", action="store_true", help="Archive model errors for qualitative evaluation")
+    parser.add_argument("--save-reports", "--for-judge", dest="for_judge", action="store_true",
+                        help="Save each contract report, including unverified model output")
     args = parser.parse_args()
     root = args.data.resolve()
     files, version = load_files(root)
