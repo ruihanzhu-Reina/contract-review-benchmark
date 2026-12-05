@@ -10,6 +10,7 @@
 
 | 日期与时间（北京时间） | 模块 | 当时要解决的问题 | 实际改动 | GitHub 版本 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05<br>main 15:57:46 | 项目记录 · PLAN.md | 重要改动散落在四个分支，难以追查改动缘由和对应版本。 | 建立统一台账，按模块回填历史，增加后续登记格式和待验证事项。 | [main · bd19c66](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/bd19c66b36b962726d8c014f4a7614bd1645c88a) |
 | 2026-12-05<br>main 15:56:31 | 技术调研 · 切片与融合 | 局部审查有时把片段里没出现的条款说成全文缺失；融合会因单组建议出错整份回退。 | 对照四个外部系统和本轮运行，记录能借鉴的办法、适用条件和验证顺序。[阅读调研报告](research/2026-12-05-chunking-and-risk-fusion.md)。 | [main · 37f8b4a](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/37f8b4aa26a245d4d71232590257248925ab3694) |
 | 2026-12-04<br>main 17:45:12 | 报告发布 · reports/ | 要在 GitHub 上直接比较同一份合同在三组里的结果，并知道生成时间。 | 发布五份真实合同对应的十五份 JSON，按实验组分目录，以合同号命名，索引记录各份生成时间。[打开报告索引](reports/2026-12-04/README.md)。 | [main · 0959859](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/09598593b8e1b94a7b012441a38b15309fa87774) |
 | 2026-12-04<br>V1 17:26:41<br>V2 17:26:42<br>V3 17:26:42 | 实验说明 · METHOD.md | 文档把合同数和报告数混淆。 | 更正为 H1–H5 五份合同，每组五份报告，三组合计十五份。 | [V1 · c4ea38d](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/c4ea38dae56797d39f9a391e3811d4d832b499f5)<br>[V2 · e40bf1e](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/e40bf1e86897d5071674345ec571ab57d3fdec20)<br>[V3 · 6f71d5c](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/6f71d5c6b59d8e70c450e0a9c9adacd0a25b3a2d) |
