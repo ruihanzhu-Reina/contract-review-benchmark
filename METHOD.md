@@ -1,6 +1,10 @@
 # baseline-v2
 
-分别执行规则分批审核和无清单的全文审核，然后融合两路结果。
+先按清单分批审核合同，再独立阅读全文，最后比较两路意见。
+
+系统先用引文位置、明确的条文引用、清单编号或主体与义务等信息选出可比较的候选对。模型给出成员、主述和理由，程序逐组应用。被多组争用的候选和状态不一致的成员各自保留，原因记入 `fusion_issues`。引文相同只提供比较线索。严重程度有分歧时，主报告标记分歧，各来源判断可在 `assessments` 中查阅。
+
+新版报告的 `format_version` 为 2。通过输入与引文检查的候选进入正式结果。使用 `--save-reports` 时，未通过检查的原答连同原因保存在报告中。旧版 JSON 仍可读取。
 
 ## 离线核对
 
@@ -28,7 +32,7 @@ python run.py --data ../contract-review-data/v1 --contract H1 --live
 
 ## 模块与维护入口
 
-本分支的审核顺序由 `src/methods/hybrid_review.py` 的 `plan()` 定义。`run.py` 为命令行入口，`src/cli.py` 加载配置和数据，`src/workflow.py` 逐个调度任务并校验批次覆盖。三个分支共享相同的 `src/common/`。
+本分支的审核顺序由 `src/methods/hybrid_review.py` 的 `plan()` 定义。`run.py` 为命令行入口，`src/cli.py` 加载配置和数据，`src/workflow.py` 逐个调度任务并校验批次覆盖。V2 和 V3 本轮采用同一套融合与报告模块，V1 保留原对照版本。
 
 | 文件 | 职责 |
 | --- | --- |

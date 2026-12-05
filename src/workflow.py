@@ -1,9 +1,11 @@
-"""Execute a method's ordered tasks; each module owns its own validation rules."""
+"""Run strict review and model-answer capture through the same assessment pipeline."""
 from collections import Counter
+from json import JSONDecodeError
 
-from .common.evidence_validator import validate_evidence
-from .common.fusion import consolidate, propose
-from .common.schemas import ANSWER, REPORT, validate
+from .common.evidence_validator import full_review_questions, validate_evidence
+from .common.fusion import comparison_pairs, consolidate, propose
+from .common.parser import reference_targets
+from .common.schemas import ANSWER, VERSIONED_REPORT, validate
 
 
 def checklist_tasks(rows, rules):
@@ -11,26 +13,67 @@ def checklist_tasks(rows, rules):
         yield "checklist", {"paragraphs": rows, "rules": rules[i:i + 10]}
 
 
-def findings(source, payload, answer):
-    validate(ANSWER, answer)
-    result = answer["findings"]
-    if source == "checklist":
-        expected = Counter(r["rule_id"] for r in payload["rules"])
-        if Counter(r["rule_id"] for r in result) != expected:
-            raise ValueError("Rule assessments missing, duplicated or out of batch")
-    elif any(r["rule_id"] is not None or r["status"] not in {"risk_detected", "needs_external_verification"} for r in result):
-        raise ValueError("Invalid autonomous assessment")
-    validate_evidence(source, payload, result)
-    return result
+def findings(source, payload, answer, issues=None):
+    """Validate each row once. Capture mode records rejected rows and preserves the raw call."""
+    def reject(message):
+        if issues is None:
+            raise ValueError(message)
+        issues.append(message)
+
+    rows = answer.get("findings") if isinstance(answer, dict) else None
+    if not isinstance(rows, list):
+        reject("Expected an object with a findings array")
+        return []
+    expected = {r["rule_id"] for r in payload.get("rules", [])}
+    counts = Counter(r["rule_id"] for r in rows if isinstance(r, dict) and isinstance(r.get("rule_id"), str))
+    if source == "checklist" and set(counts) != expected:
+        reject(f"Checklist coverage mismatch: missing={sorted(expected - counts.keys())}, unknown={sorted(counts.keys() - expected)}")
+    accepted = []
+    for pos, row in enumerate(rows, 1):
+        try:
+            validate(ANSWER, {"findings": [row]})
+            if source == "checklist":
+                if row["rule_id"] not in expected or counts[row["rule_id"]] != 1:
+                    raise ValueError("Rule must belong to this batch and have one answer")
+            elif row["rule_id"] is not None or row["status"] not in {"risk_detected", "needs_external_verification"}:
+                raise ValueError("Invalid autonomous assessment")
+            validate_evidence(source, payload, [row])
+        except ValueError as exc:
+            reject(f"Row {pos}: {exc}")
+            continue
+        accepted.append(row)
+    return accepted
 
 
-def review_contract(contract, tasks, ask, fuse, prompts):
-    candidates = []
+def review_contract(contract, tasks, ask, fuse, prompts, *, archive=False):
+    candidates, questions, issues, unformatted = [], [], [], []
+    references = {}
     for idx, (source, payload) in enumerate(tasks, 1):
-        answer = ask(prompts["base"] + "\n" + prompts[source], payload, f"{contract}-{idx:03d}-{source}")
-        for result in findings(source, payload, answer):
-            candidates.append({**result, "source": source, "candidate_id": f"C{len(candidates)+1}"})
-    proposal = propose(contract, candidates, ask, prompts["fusion"]) if fuse else {"merges": [], "conflicts": []}
-    report = consolidate(candidates, proposal, contract)
-    validate(REPORT, report)
+        call = f"{contract}-{idx:03d}-{source}"
+        answer = ask(prompts["base"] + "\n" + prompts[source], payload, call)
+        if source == "full":
+            references = reference_targets(payload["paragraphs"])
+        problems = [] if archive else None
+        for row in findings(source, payload, answer, problems):
+            candidates.append({**row, "candidate_id": f"C{len(candidates)+1}", "source": source})
+        if source == "local":
+            try:
+                questions.extend(full_review_questions(payload, answer))
+            except ValueError as exc:
+                if not archive:
+                    raise
+                problems.append(str(exc))
+        if problems:
+            issues.append({"call": call, "messages": problems})
+            unformatted.append({"call": call, "answer": answer})
+
+    pairs = comparison_pairs(candidates, references) if fuse else []
+    try:
+        proposal = propose(contract, candidates, ask, prompts["fusion"], pairs, questions)
+    except JSONDecodeError as exc:
+        proposal = {"invalid_json": exc.doc}
+    report = consolidate(candidates, proposal, contract, pairs, questions)
+    if archive:
+        report.update(validation_issues=issues, unformatted_answers=unformatted)
+    validate(VERSIONED_REPORT, report)
     return report
