@@ -26,3 +26,5 @@ v1/
 ## 实验报告
 
 [2026-12-04 · H1–H5 三组 DeepSeek 审核报告](reports/2026-12-04/README.md)
+
+重大迭代的日期、问题、改动和提交号见 [PLAN.md](PLAN.md)。
