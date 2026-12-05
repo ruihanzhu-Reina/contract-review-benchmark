@@ -44,8 +44,16 @@ def run(method, plan, fuse):
         parser.error("No contracts found")
     tasks = {item:list(plan(paragraphs(files[item]), rules)) for item in selected}
     counts = {item:dict(Counter(source for source, _ in steps)) for item, steps in tasks.items()}
+    local_targets = {
+        item: [{"targets": payload["targets"],
+                "context_ids": [row["paragraph_id"] for row in payload["context"]],
+                "unresolved_references": payload["unresolved_references"]}
+               for source, payload in steps if source == "local"]
+        for item, steps in tasks.items()
+    }
     print(json.dumps({"method":method, "data_version":version, "rules":len(rules),
-                      "discovery_calls":counts, "mode":"live" if args.live else "offline"}, ensure_ascii=False))
+                      "discovery_calls":counts, "local_tasks":local_targets,
+                      "mode":"live" if args.live else "offline"}, ensure_ascii=False))
     if not args.live:
         return
     key = os.environ.get("DEEPSEEK_API_KEY")

@@ -8,5 +8,5 @@ FUSE = True
 def plan(rows, rules):
     yield from checklist_tasks(rows, rules)
     yield "full", {"paragraphs": rows}
-    for part in slices(rows):
-        yield "local", part
+    # Each request owns a set of target clauses; references are read-only context.
+    yield from (("local", packet) for packet in slices(rows))
