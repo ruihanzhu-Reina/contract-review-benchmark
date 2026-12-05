@@ -10,6 +10,10 @@
 
 | 日期与时间（北京时间） | 模块 | 当时要解决的问题 | 实际改动 | GitHub 版本 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05<br>V3 16:33:31 | 局部任务 · parser.py、multipass_review.py、cli.py | 旧版按三条切批，每片固定调用一次，引用条款可能在别处。 | 按章节、父条款和原文长度组织局部请求，附可定位的引用、父标题及已标记表头。预览列出每次的目标和辅助段落。H1–H5 计划局部调用由 16/24/5/3/3 次变为 13/10/1/1/1 次，离线重建覆盖五份合同全部非目录段落。 | [V3 · 8734cea](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/8734cea245dc549bea7a346bfe5d886d6809338b) |
+| 2026-12-05<br>V3 16:33:31 | 局部提示词与证据 · local.txt、evidence_validator.py、fusion.py | 片段中没读到生效或违约条款，也可能被写成整份合同缺失。 | 局部风险需声明判断范围并逐字引用目标段；需阅读全文的问题单列。融合时可关联清单或全文审核中已有引文的回答，保留尚无依据的问题。 | [V3 · 8734cea](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/8734cea245dc549bea7a346bfe5d886d6809338b) |
+| 2026-12-05<br>V2 16:33:30<br>V3 16:33:31 | 风险融合 · fusion.py、fusion.txt | 模型一组判断有误会使整份报告放弃合并；第一条意见的严重度会盖过其他意见。 | 只比较有关联的候选。模型给出成员、主述和理由；程序先查全部成员关系，再逐组处理。争用编号的组各自保留，独立组继续。严重度不一致时标记分歧。重放十份旧回复的分组，其中 H3 的 V3 有一组混合状态，其余 21 组通过成员关系检查。 | [V2 · 311293c](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/311293c22145c87355ff7cc736da32702878606c)<br>[V3 · 8734cea](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/8734cea245dc549bea7a346bfe5d886d6809338b) |
+| 2026-12-05<br>V2 16:33:30<br>V3 16:33:31 | 执行、归档与报告格式 · workflow.py、judge_run.py、schemas.py | 普通运行和归档各写一套组装逻辑，引文未通过检查的回答也可能进入正式风险。 | 两个入口共用一条组装路径，正式发现只采用通过校验的候选；归档保留有问题的原始回答及原因。新版 JSON 记录格式版本、融合状态、理由和证据来源，旧 JSON 继续可读。两分支各通过 16 项自动测试。 | [V2 · 311293c](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/311293c22145c87355ff7cc736da32702878606c)<br>[V3 · 8734cea](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/8734cea245dc549bea7a346bfe5d886d6809338b) |
 | 2026-12-05<br>main 15:57:46 | 项目记录 · PLAN.md | 重要改动散落在四个分支，难以追查改动缘由和对应版本。 | 建立统一台账，按模块回填历史，增加后续登记格式和待验证事项。 | [main · bd19c66](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/bd19c66b36b962726d8c014f4a7614bd1645c88a) |
 | 2026-12-05<br>main 15:56:31 | 技术调研 · 切片与融合 | 局部审查有时把片段里没出现的条款说成全文缺失；融合会因单组建议出错整份回退。 | 对照四个外部系统和本轮运行，记录能借鉴的办法、适用条件和验证顺序。[阅读调研报告](research/2026-12-05-chunking-and-risk-fusion.md)。 | [main · 37f8b4a](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/37f8b4aa26a245d4d71232590257248925ab3694) |
 | 2026-12-04<br>main 17:45:12 | 报告发布 · reports/ | 要在 GitHub 上直接比较同一份合同在三组里的结果，并知道生成时间。 | 发布五份真实合同对应的十五份 JSON，按实验组分目录，以合同号命名，索引记录各份生成时间。[打开报告索引](reports/2026-12-04/README.md)。 | [main · 0959859](https://github.com/ruihanzhu-Reina/contract-review-benchmark/commit/09598593b8e1b94a7b012441a38b15309fa87774) |
@@ -28,7 +32,7 @@
 
 | 模块 | 现有证据 | 下一步怎样验证 |
 | --- | --- | --- |
-| 风险融合 | 十次融合回复中九次整份回退；H3 的 V3 有一组混合了不同状态。 | 用已存的融合回复重放，试验逐组处理，检查相互独立的候选组和冲突记录能否保留。 |
-| 局部切片 | H4 的局部报告既找到了担保财产范围的细节，也把已存在的生效条款报成遗漏。 | 固定融合版本，比较原切片与带条款引用、短尾合并的新切法；检查耗时、误报和丢失的有价值发现。 |
+| 风险融合 | 已用十份原始融合回复重放编号和状态检查。旧回复没有新版要求的主述和合并理由。 | 固定原候选，实际运行新版融合提示词，盲读 H1 的合同留白和许可核实是否各自保留，检查是否误合或漏合。 |
+| 局部切片 | 五份合同的非目录段落均已完整分配。局部请求预计由 51 次变为 26 次。 | 固定融合版本，实测新旧切片用时和审核深度。H4 重点看是否纠正全文缺失误报，并保留对担保财产范围的追问。 |
 
 具体案例、外部来源和对照办法见[切片与风险融合调研](research/2026-12-05-chunking-and-risk-fusion.md)。
