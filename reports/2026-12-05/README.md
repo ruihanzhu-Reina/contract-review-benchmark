@@ -2,6 +2,8 @@
 
 同一批 H1–H5、同两份风险清单和同一套模型参数。今天由 DeepSeek 重新生成 V2、V3 各五份报告。V1 的五个链接直接指向 12 月 4 日的原报告。两轮逐合同的质量判断见[速度与审核深度对比](comparison.md)。
 
+同一份合同该选 V1、V2 还是 V3？GPTAstra 对照原文评读了三组报告，逐份给出判断、段落依据和重要遗漏。[GPTAstra 横向评测](GPTAstra-五份合同三组审查报告评测.md)
+
 | 合同 | V1（沿用） | V2（今天） | V3（今天） |
 | --- | --- | --- | --- |
 | H1 合伙协议（有限合伙） | [H1 报告](../2026-12-04/baseline-v1/H1-report.json) | [H1 报告](baseline-v2/H1-report.json) | [H1 报告](optimized-v3/H1-report.json) |
