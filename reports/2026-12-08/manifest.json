@@ -1,0 +1,503 @@
+[
+  {
+    "contract": "H1",
+    "method": "v4",
+    "previous_method": "optimized-v3",
+    "previous": {
+      "run_id": "580c3a5f3e5349bc940776d7d2febd86",
+      "commit": "8734cea245dc549bea7a346bfe5d886d6809338b",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "86c76aaa9b68fd83919e680c1ec02b6423ffee7cb199de76b212d4ea5fa22aff",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-05T16:43:41.877069+08:00",
+      "saved": "2026-12-05T16:46:21.609067+08:00",
+      "elapsed_seconds": 159.732,
+      "request_attempts": 22,
+      "distinct_calls": 22,
+      "call_seconds": 159.365,
+      "tokens": 168758,
+      "findings": 69,
+      "statuses": {
+        "needs_external_verification": 11,
+        "risk_detected": 58
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 8,
+      "validation_issues": 7,
+      "full_review_questions": 26,
+      "sha256": "181209520233674f1f7b691b59fd8c95b9d57900926ce66f8f417aecdb4f7852"
+    },
+    "previous_report": "../2026-12-05/optimized-v3/H1-report.json",
+    "current": {
+      "run_id": "c3ce31da27f04c76a29cbd04891c76fd",
+      "commit": "5e0a2c6577bcd2aa7bb6fef11bda2306f7048598",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "f24245fe09c0a0764e1eeb72bf3e582b73c6c90f879c3e7e3911405e785162c0",
+      "initial_run": {
+        "commit": "23cd13c5a42d877082db84cc50cf1a43a7590529",
+        "prompt_sha256": "169340b3f6910f6185bf18fccb784d286a8c0929f1c3c486ff57bd90255abb74",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "resumed_at": "H1-B-select",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "lookup_mode": "ab",
+      "replay_sha256": null,
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-08T15:04:08.079776+08:00",
+      "saved": "2026-12-08T15:09:41.510542+08:00",
+      "elapsed_seconds": 333.431,
+      "request_attempts": 35,
+      "distinct_calls": 33,
+      "call_seconds": 327.553,
+      "attempts_with_usage": 34,
+      "tokens": 293918,
+      "findings": 85,
+      "statuses": {
+        "needs_external_verification": 12,
+        "risk_detected": 73
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 29,
+      "validation_issues": 5,
+      "full_review_questions": 23,
+      "checklist_assessments": 66,
+      "local_questions": 25,
+      "local_answered": 2,
+      "local_finalize_calls": 10,
+      "final_verifications": 5,
+      "final_answered": 1,
+      "final_search_calls": 0,
+      "final_updates": {
+        "revise": 1
+      },
+      "remaining_questions": 23,
+      "sha256": "34959629929cd7582ed594cf83edc41a9c1450ab34c3b172b1924f44f74480e0"
+    },
+    "report": "v4/H1-report.json"
+  },
+  {
+    "contract": "H2",
+    "method": "v4",
+    "previous_method": "optimized-v3",
+    "previous": {
+      "run_id": "6de761ce4d2644f191e9e53d58a8841a",
+      "commit": "8734cea245dc549bea7a346bfe5d886d6809338b",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "86c76aaa9b68fd83919e680c1ec02b6423ffee7cb199de76b212d4ea5fa22aff",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-05T16:43:42.285868+08:00",
+      "saved": "2026-12-05T16:47:14.013203+08:00",
+      "elapsed_seconds": 211.727,
+      "request_attempts": 20,
+      "distinct_calls": 19,
+      "call_seconds": 210.342,
+      "tokens": 263820,
+      "findings": 103,
+      "statuses": {
+        "needs_external_verification": 6,
+        "risk_detected": 97
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 46,
+      "validation_issues": 1,
+      "full_review_questions": 24,
+      "sha256": "4f34d81ad816ae6de961fec0c9378a5a4031b08b5a398a41f0b0d761ad9f4e8a"
+    },
+    "previous_report": "../2026-12-05/optimized-v3/H2-report.json",
+    "current": {
+      "run_id": "9262ee266d434013a9f3547219e3cef7",
+      "commit": "5e0a2c6577bcd2aa7bb6fef11bda2306f7048598",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "f24245fe09c0a0764e1eeb72bf3e582b73c6c90f879c3e7e3911405e785162c0",
+      "initial_run": {
+        "commit": "23cd13c5a42d877082db84cc50cf1a43a7590529",
+        "prompt_sha256": "169340b3f6910f6185bf18fccb784d286a8c0929f1c3c486ff57bd90255abb74",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "resumed_at": "H2-B-select",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "lookup_mode": "ab",
+      "replay_sha256": null,
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-08T15:04:08.102768+08:00",
+      "saved": "2026-12-08T15:10:33.251906+08:00",
+      "elapsed_seconds": 385.149,
+      "request_attempts": 30,
+      "distinct_calls": 27,
+      "call_seconds": 378.939,
+      "attempts_with_usage": 29,
+      "tokens": 342232,
+      "findings": 89,
+      "statuses": {
+        "needs_external_verification": 6,
+        "risk_detected": 83
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 21,
+      "validation_issues": 2,
+      "full_review_questions": 29,
+      "checklist_assessments": 67,
+      "local_questions": 30,
+      "local_answered": 1,
+      "local_finalize_calls": 7,
+      "final_verifications": 5,
+      "final_answered": 1,
+      "final_search_calls": 0,
+      "final_updates": {
+        "revise": 1
+      },
+      "remaining_questions": 29,
+      "sha256": "c51b11085f9a1438d5f1bbe06ff00cc8dde6e92c74287ea2b2cb9e9e4323fdd7"
+    },
+    "report": "v4/H2-report.json"
+  },
+  {
+    "contract": "H3",
+    "method": "v4",
+    "previous_method": "optimized-v3",
+    "previous": {
+      "run_id": "a36d0a4d7aba4c8ba9e19a5037f07bde",
+      "commit": "8734cea245dc549bea7a346bfe5d886d6809338b",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "86c76aaa9b68fd83919e680c1ec02b6423ffee7cb199de76b212d4ea5fa22aff",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-05T16:43:41.195978+08:00",
+      "saved": "2026-12-05T16:45:06.593619+08:00",
+      "elapsed_seconds": 85.398,
+      "request_attempts": 10,
+      "distinct_calls": 10,
+      "call_seconds": 85.171,
+      "tokens": 75572,
+      "findings": 50,
+      "statuses": {
+        "needs_external_verification": 8,
+        "risk_detected": 42
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 11,
+      "validation_issues": 0,
+      "full_review_questions": 3,
+      "sha256": "06d2fa1661bc0ee0d4ef84d74e2182d71325f5817c05b2c9df2ff578098e074f"
+    },
+    "previous_report": "../2026-12-05/optimized-v3/H3-report.json",
+    "current": {
+      "run_id": "350b79a87b934d12ae6bc7eb709ed741",
+      "commit": "5e0a2c6577bcd2aa7bb6fef11bda2306f7048598",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "f24245fe09c0a0764e1eeb72bf3e582b73c6c90f879c3e7e3911405e785162c0",
+      "initial_run": {
+        "commit": "23cd13c5a42d877082db84cc50cf1a43a7590529",
+        "prompt_sha256": "169340b3f6910f6185bf18fccb784d286a8c0929f1c3c486ff57bd90255abb74",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "resumed_at": "H3-B-select",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "lookup_mode": "ab",
+      "replay_sha256": null,
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-08T15:04:08.068522+08:00",
+      "saved": "2026-12-08T15:08:43.650581+08:00",
+      "elapsed_seconds": 275.582,
+      "request_attempts": 13,
+      "distinct_calls": 12,
+      "call_seconds": 146.048,
+      "attempts_with_usage": 12,
+      "tokens": 98666,
+      "findings": 47,
+      "statuses": {
+        "needs_external_verification": 8,
+        "risk_detected": 39
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 1,
+      "validation_issues": 0,
+      "full_review_questions": 2,
+      "checklist_assessments": 67,
+      "local_questions": 2,
+      "local_answered": 0,
+      "local_finalize_calls": 0,
+      "final_verifications": 5,
+      "final_answered": 1,
+      "final_search_calls": 1,
+      "final_updates": {},
+      "remaining_questions": 0,
+      "sha256": "6d8899374a7683fb45940412d8ba2025aa147728a860ee47b25f3ae76c9eb946"
+    },
+    "report": "v4/H3-report.json"
+  },
+  {
+    "contract": "H4",
+    "method": "v4",
+    "previous_method": "optimized-v3",
+    "previous": {
+      "run_id": "6acd460b42954d64b0ab8497dd74251c",
+      "commit": "8734cea245dc549bea7a346bfe5d886d6809338b",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "86c76aaa9b68fd83919e680c1ec02b6423ffee7cb199de76b212d4ea5fa22aff",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-05T16:43:41.017143+08:00",
+      "saved": "2026-12-05T16:45:05.165429+08:00",
+      "elapsed_seconds": 84.148,
+      "request_attempts": 10,
+      "distinct_calls": 10,
+      "call_seconds": 83.956,
+      "tokens": 69319,
+      "findings": 47,
+      "statuses": {
+        "risk_detected": 43,
+        "needs_external_verification": 4
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 11,
+      "validation_issues": 0,
+      "full_review_questions": 5,
+      "sha256": "bfef9f40bef653d47f9ee7552efd7f74474073e7ef6d2ea886d9d79122cc472b"
+    },
+    "previous_report": "../2026-12-05/optimized-v3/H4-report.json",
+    "current": {
+      "run_id": "303f7c4a79a44b5ba6324b9dff32f4ad",
+      "commit": "5e0a2c6577bcd2aa7bb6fef11bda2306f7048598",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "f24245fe09c0a0764e1eeb72bf3e582b73c6c90f879c3e7e3911405e785162c0",
+      "initial_run": {
+        "commit": "23cd13c5a42d877082db84cc50cf1a43a7590529",
+        "prompt_sha256": "169340b3f6910f6185bf18fccb784d286a8c0929f1c3c486ff57bd90255abb74",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "resumed_at": "H4-B-select",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "lookup_mode": "ab",
+      "replay_sha256": null,
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-08T15:04:08.093771+08:00",
+      "saved": "2026-12-08T15:08:30.259839+08:00",
+      "elapsed_seconds": 262.166,
+      "request_attempts": 13,
+      "distinct_calls": 11,
+      "call_seconds": 124.079,
+      "attempts_with_usage": 11,
+      "tokens": 89099,
+      "findings": 40,
+      "statuses": {
+        "risk_detected": 36,
+        "needs_external_verification": 4
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 1,
+      "validation_issues": 1,
+      "full_review_questions": 3,
+      "checklist_assessments": 62,
+      "local_questions": 3,
+      "local_answered": 0,
+      "local_finalize_calls": 0,
+      "final_verifications": 5,
+      "final_answered": 1,
+      "final_search_calls": 0,
+      "final_updates": {
+        "revise": 1
+      },
+      "remaining_questions": 1,
+      "sha256": "e120519c111b5403f46347069040aa04126bc43df9a12e00250ef92306ea510b"
+    },
+    "report": "v4/H4-report.json"
+  },
+  {
+    "contract": "H5",
+    "method": "v4",
+    "previous_method": "optimized-v3",
+    "previous": {
+      "run_id": "269823195bea4d04a58b24574ab12ecf",
+      "commit": "8734cea245dc549bea7a346bfe5d886d6809338b",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "86c76aaa9b68fd83919e680c1ec02b6423ffee7cb199de76b212d4ea5fa22aff",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-05T16:43:42.146286+08:00",
+      "saved": "2026-12-05T16:44:53.322217+08:00",
+      "elapsed_seconds": 71.176,
+      "request_attempts": 10,
+      "distinct_calls": 10,
+      "call_seconds": 70.991,
+      "tokens": 57354,
+      "findings": 40,
+      "statuses": {
+        "needs_external_verification": 4,
+        "risk_detected": 36
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 4,
+      "validation_issues": 1,
+      "full_review_questions": 2,
+      "sha256": "04db5fa07e0417180cc42e4d936e27bdf862e1b4781f75811526b7dd7522e791"
+    },
+    "previous_report": "../2026-12-05/optimized-v3/H5-report.json",
+    "current": {
+      "run_id": "774e06510785483292de93bb55e56669",
+      "commit": "5e0a2c6577bcd2aa7bb6fef11bda2306f7048598",
+      "manifest_sha256": "07897b397e99a71ede1cb234c7444ebaf98e77a331bf5e5a8ad026bf58e1def9",
+      "prompt_sha256": "f24245fe09c0a0764e1eeb72bf3e582b73c6c90f879c3e7e3911405e785162c0",
+      "initial_run": {
+        "commit": "23cd13c5a42d877082db84cc50cf1a43a7590529",
+        "prompt_sha256": "169340b3f6910f6185bf18fccb784d286a8c0929f1c3c486ff57bd90255abb74",
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "resumed_at": "H5-B-select",
+      "config": {
+        "temperature": 0.0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "max_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        },
+        "model": "deepseek-v4-flash"
+      },
+      "lookup_mode": "ab",
+      "replay_sha256": null,
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "started": "2026-12-08T15:04:08.350749+08:00",
+      "saved": "2026-12-08T15:08:32.329436+08:00",
+      "elapsed_seconds": 263.979,
+      "request_attempts": 12,
+      "distinct_calls": 11,
+      "call_seconds": 121.175,
+      "attempts_with_usage": 11,
+      "tokens": 74055,
+      "findings": 38,
+      "statuses": {
+        "needs_external_verification": 6,
+        "risk_detected": 32
+      },
+      "fusion_status": "partial",
+      "fusion_issues": 5,
+      "validation_issues": 1,
+      "full_review_questions": 0,
+      "checklist_assessments": 63,
+      "local_questions": 0,
+      "local_answered": 0,
+      "local_finalize_calls": 0,
+      "final_verifications": 5,
+      "final_answered": 0,
+      "final_search_calls": 0,
+      "final_updates": {},
+      "remaining_questions": 0,
+      "sha256": "ad429bf0c387e38345eec4f3ffb4a508b6dadfd837a88573bc5884ea78993631"
+    },
+    "report": "v4/H5-report.json"
+  }
+]
