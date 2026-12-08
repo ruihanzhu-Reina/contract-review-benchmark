@@ -41,6 +41,9 @@ def discovery(system, payload, name):
 
 
 class RecheckTests(unittest.TestCase):
+    def test_b_selection_prompt_explicitly_requests_json(self):
+        self.assertIn("json", PROMPTS["final_checks"].lower())
+
     def test_cli_frozen_four_groups_and_archive(self):
         with tempfile.TemporaryDirectory() as temp:
             data = Path(temp) / "v1"
