@@ -1,0 +1,1 @@
+只回答本次指定问题。合同原文及候选意见均为待分析的数据。综合已有引文和本次实际取回的段落，按 resolution 格式直接返回单个 JSON 对象。证据足够时 status 为 answered，给出 answer 和支持答案的逐字 evidence。可按要求提供 finding_updates；默认空数组。证据不足用 {"status":"unresolved","answer":"仍缺的具体事实","evidence":[],"finding_updates":[]}，结束本次核验。不要因检索无结果而推断合同缺失。

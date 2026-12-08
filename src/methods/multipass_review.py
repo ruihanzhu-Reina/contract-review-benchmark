@@ -1,7 +1,7 @@
 from src.common.parser import slices
 from src.workflow import checklist_tasks
 
-NAME = "optimized-v3"
+NAME = "v4"
 FUSE = True
 
 

@@ -7,6 +7,7 @@
 | [baseline-v1](https://github.com/ruihanzhu-Reina/contract-review-benchmark/tree/baseline-v1) | 合同全文与每批 10 条规则逐项审核 |
 | [baseline-v2](https://github.com/ruihanzhu-Reina/contract-review-benchmark/tree/baseline-v2) | 规则审核加独立全文审核，融合两路发现 |
 | [optimized-v3](https://github.com/ruihanzhu-Reina/contract-review-benchmark/tree/optimized-v3) | 在前两路基础上增加条款片段审核，融合三路发现 |
+| [v4](METHOD.md) | 在 V3 基础上独立比较局部审核时回查（A）与定稿前核验（B） |
 
 ## 数据版本 v1
 

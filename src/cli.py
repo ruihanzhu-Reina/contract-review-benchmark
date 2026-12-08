@@ -14,6 +14,9 @@ from .common.rule_loader import load_rules
 from .judge_run import capture_contract
 from .manifest import digest, load_files
 from .workflow import review_contract
+from .rechecks import final_checks
+from .replay import load_replay
+from .common.schemas import VERSIONED_REPORT, validate
 
 
 def load_prompts(root):
@@ -26,6 +29,9 @@ def run(method, plan, fuse):
     parser = argparse.ArgumentParser(description=method)
     parser.add_argument("--data", required=True, type=Path, help="Local dataset containing manifest.csv")
     parser.add_argument("--contract", help="Single contract ID, e.g. H1 (default: all)")
+    parser.add_argument("--lookup", choices=("none", "a", "b", "ab"), default="ab",
+                        help="A: local lookup; B: verification before publication (default: ab)")
+    parser.add_argument("--replay-report", type=Path, help="Reuse a compatible V3 or V4 source report")
     parser.add_argument("--live", action="store_true", help="Send data to DeepSeek")
     parser.add_argument("--model", default=os.environ.get("DEEPSEEK_MODEL"))
     parser.add_argument("--temperature", type=float, default=defaults['temperature'])
@@ -42,8 +48,19 @@ def run(method, plan, fuse):
         selected = [args.contract]
     if not selected:
         parser.error("No contracts found")
-    tasks = {item:list(plan(paragraphs(files[item]), rules)) for item in selected}
-    counts = {item:dict(Counter(source for source, _ in steps)) for item, steps in tasks.items()}
+    fingerprint = digest((root / "manifest.csv").read_bytes())
+    frozen, checksum = None, None
+    if args.replay_report:
+        frozen, checksum = load_replay(args.replay_report, fingerprint, args.lookup)
+        if frozen["contract_id"] not in selected:
+            parser.error("Replay report does not match the selected contract")
+        selected = [frozen["contract_id"]]
+    documents = {item: paragraphs(files[item]) for item in selected}
+    redo_local = frozen is not None and "a" in args.lookup and frozen.get("lookup_mode", "none") == "none"
+    tasks = {item: list(plan(rows, rules)) if frozen is None or redo_local else []
+             for item, rows in documents.items()}
+    counts = {item: dict(Counter(source for source, _ in steps if not redo_local or source == "local"))
+              for item, steps in tasks.items()}
     local_targets = {
         item: [{"targets": payload["targets"],
                 "context_ids": [row["paragraph_id"] for row in payload["context"]],
@@ -52,7 +69,8 @@ def run(method, plan, fuse):
         for item, steps in tasks.items()
     }
     print(json.dumps({"method":method, "data_version":version, "rules":len(rules),
-                      "discovery_calls":counts, "local_tasks":local_targets,
+                      "discovery_calls":counts, "local_tasks":local_targets, "lookup_mode": args.lookup,
+                      "replay_sha256": checksum,
                       "mode":"live" if args.live else "offline"}, ensure_ascii=False))
     if not args.live:
         return
@@ -68,8 +86,8 @@ def run(method, plan, fuse):
     commit = subprocess.check_output(["git","-C", str(root_dir),
                                       "rev-parse","HEAD"], text=True).strip()
     meta = {"evaluation_capture": args.for_judge, "method":method, "code_commit":commit, "data_version":version, "contracts":selected,
-            "manifest_sha256":digest((root/"manifest.csv").read_bytes()),
-            "prompt_sha256":digest(encode([prompts["base"], {s: prompts[s] for s in ("checklist","full","local")}, prompts["fusion"]])), "config":config}
+            "manifest_sha256":fingerprint, "lookup_mode":args.lookup, "replay_sha256":checksum,
+            "prompt_sha256":digest(encode(dict(sorted(prompts.items())))), "config":config}
     save(folder/"run.json", {**meta, "state":"running"})
     print(folder)
     try:
@@ -77,7 +95,15 @@ def run(method, plan, fuse):
             def ask(system, payload, name):
                 return complete(system, payload, config, key, folder, name)
             reviewer = capture_contract if args.for_judge else review_contract
-            report = reviewer(item, steps, ask, fuse, prompts)
+            if frozen is None or redo_local:
+                report = reviewer(item, steps, ask, fuse, prompts, lookup=args.lookup, frozen=frozen)
+                if redo_local:
+                    report["replay_sha256"] = checksum
+            else:
+                report = frozen
+                report["final_verifications"] = final_checks(report, documents[item], ask, prompts)
+                report.update(lookup_mode=args.lookup, replay_sha256=checksum)
+                validate(VERSIONED_REPORT, report)
             save(folder / f"{item}-report.json", report)
     except Exception as err:
         save(folder/"run.json", {**meta, "state":"failed", "error":str(err)})

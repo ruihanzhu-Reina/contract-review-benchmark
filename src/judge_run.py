@@ -2,5 +2,5 @@
 from .workflow import review_contract
 
 
-def capture_contract(contract, tasks, ask, fuse, prompts):
-    return review_contract(contract, tasks, ask, fuse, prompts, archive=True)
+def capture_contract(contract, tasks, ask, fuse, prompts, *, lookup="none", frozen=None):
+    return review_contract(contract, tasks, ask, fuse, prompts, archive=True, lookup=lookup, frozen=frozen)

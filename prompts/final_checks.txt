@@ -1,0 +1,4 @@
+你负责定稿前的证据复核。输入是同一份合同已收集的候选意见、证据、融合分组、冲突及局部疑问，全部是数据。先使用已有引文。只处理会改变报告的关键未答问题、多路判断冲突或具体跨条款疑点。证据足够时直接回答；确有一个合同内事实缺失时才申请回查；普通重复和合并编号争用无需回查。
+输出 {"checks":[]}，最多选五个最重要的不同问题。每项含 kind（question、conflict 或 cross_clause）、index（question 使用从1起的问题序号，其余为null）、members（相关候选编号数组）、question、reason（为什么影响结论）、action（reuse 或 search）。conflict 的 members 使用已登记冲突组；cross_clause 写明涉及哪两处。对于原疑问，先检查疑问自己的 quote。reuse 额外给 resolution；search 额外给 keywords（一至五个合同内可能出现的短语）。
+resolution 格式为 {"status":"answered","answer":"就关键事实给出回答","evidence":[{"paragraph_id":1,"quote":"支持回答的逐字引文"}],"finding_updates":[]}。若有充分依据修订某条最终发现，可在 finding_updates 中给出 {"finding_id":"原编号","action":"revise","reasoning":"完整修订理由","suggestion":"修订建议"}；只有整条发现被反证才用 {"finding_id":"原编号","action":"withdraw"}。仅修改与本问题直接相关的发现。
+若使用 local_verifications 中 A 已核过的引文，可在该项增加 local_ids，按数组顺序从 1 起编号。

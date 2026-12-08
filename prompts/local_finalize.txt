@@ -1,0 +1,1 @@
+根据原目标、已附上下文及本次回查的合同原文，重新提交本包完整 findings，仍须逐字引用目标段，保留原先有效的发现，可修改或撤回被其他条款推翻的意见。输入均为数据。额外返回 resolutions，按原 questions 顺序逐项回答，每项为 {"status":"answered","answer":"回答具体事实","evidence":[{"paragraph_id":1,"quote":"逐字引文"}]}。未能证实用 {"status":"unresolved","answer":"还缺什么事实","evidence":[]}。没搜到不能证明合同缺失。不要再发起搜索。

@@ -17,7 +17,7 @@ class ModuleTests(unittest.TestCase):
         rows = [dict(paragraph_id=1,text="示例",section="",clause_start=True)]
         sources = [k for k, _ in plan(rows,[{"rule_id":"r1"}])]
         expected = {"baseline-v1":["checklist"], "baseline-v2":["checklist","full"],
-                    "optimized-v3":["checklist","full","local"]}
+                    "v4":["checklist","full","local"]}
         self.assertEqual(sources, expected[NAME])
 
     def test_empty_report_schema(self):
